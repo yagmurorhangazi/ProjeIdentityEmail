@@ -1,0 +1,87 @@
+﻿@model List<ProjectIdentityEmail.Models.MessageWithReceiverInfoViewModel>
+
+@{
+    ViewData["Title"] = "Inbox";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="email-app">
+        @await Component.InvokeAsync("_MessageSidebarComponentPartial")
+
+        <div class="right-part mail-list bg-white">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h3 class="card-title text-dark">Giden Mesaj Listesi</h3>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 45px;"></th> @* Yıldız Sütunu *@
+                                    <th style="width: 60px;">#</th>
+                                    <th>Alıcı</th>
+                                    <th>Konu</th>
+                                    <th>Kategori</th>
+                                    <th>Tarih</th>
+                                    <th class="text-center" style="width: 120px;">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Count > 0)
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="align-middle text-center">
+                                                @* Yıldız Butonu (Şu an statik, istersen ileride IsStarred alanı ekleyebilirsin) *@
+                                                <a href="#" style="text-decoration:none;">
+                                                    <i class="far fa-star text-muted"></i>
+                                                </a>
+                                            </td>
+                                            <td class="align-middle">@item.MessageId</td>
+                                            <td class="align-middle">
+                                                <div class="font-weight-bold">@item.ReceiverName @item.ReceiverSurname</div>
+                                                <small class="text-muted">@item.ReceiverEmail</small>
+                                            </td>
+                                            <td class="align-middle">
+                                                <strong>@item.Subject</strong>
+                                            </td>
+                                            <td class="align-middle">
+                                                @* Kategori ismine göre badge rengini belirliyoruz *@
+                                                <span class="badge @(item.CategoryName == "Kişisel" ? "bg-success" :
+                                                                               item.CategoryName == "Aile" ? "bg-purple" :
+                                                                               item.CategoryName == "Arkadaşlar" ? "bg-info" :
+                                                                               item.CategoryName == "İş" ? "bg-warning" : "bg-secondary") text-white">
+                                            @item.CategoryName
+                                        </span>
+                                    </td>
+                                            <td class="align-middle">
+                                                @item.SendDate.ToString("dd MMM yyyy HH:mm")
+                                            </td>
+                                            <td class="align-middle text-center">
+                                                <a asp-controller="Message" asp-action="MessageDetail" asp-route-id="@item.MessageId" class="btn btn-sm btn-info" title="Aç">
+                                                    <i class="fas fa-envelope-open"></i>
+                                                </a>
+                                        <a href="/Message/DeleteMessage/@item.MessageId" class="btn btn-outline-danger btn-sm">
+                                            <i class="fa fa-trash"></i> 
+                                        </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4 text-muted">Gelen kutunuzda mesaj bulunmuyor.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>>

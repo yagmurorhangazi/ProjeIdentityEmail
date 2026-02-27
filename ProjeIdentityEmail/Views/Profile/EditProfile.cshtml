@@ -1,0 +1,217 @@
+﻿@using Microsoft.IdentityModel.Tokens
+@model ProjectIdentityEmail.Models.UserEditViewModel
+@{
+    ViewData["Title"] = "Profili Düzenle";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="page-wrapper">
+    <div class="page-breadcrumb">
+        <div class="row">
+            <div class="col-7 align-self-center">
+                <div class="d-flex align-items-center">
+                    <nav aria-label="breadcrumb"></nav>
+                </div>
+                <h4 class="page-title">Profilim</h4>
+            </div>
+            <div class="col-5 align-self-center text-right">
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item"><i data-feather="refresh-cw"></i></li>
+                    <li class="list-inline-item"><i data-feather="settings"></i></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sol Kart: Profil Özeti -->
+            <div class="col-lg-4 col-xlg-3 col-md-5">
+                <div class="card">
+                    <div class="card-body">
+                        <center class="m-t-30">
+                            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/mendy-admin/package/assets/images/users/01.jpg" : "/images/" + Model.ImageUrl)" class="rounded-circle" width="150" />
+                            <h4 class="card-title m-t-10">@Model.Name @Model.Surname</h4>
+                            <h6 class="card-subtitle">@(string.IsNullOrEmpty(Model.City) ? "Şehir belirtilmemiş" : Model.City)</h6>
+                        </center>
+                    </div>
+                    <div><hr></div>
+                    <div class="card-body">
+                        <small class="text-muted">E-posta adresi</small>
+                        <h6>@Model.Email</h6>
+                        <small class="text-muted p-t-30 db">Telefon</small>
+                        <h6>@(string.IsNullOrEmpty(Model.PhoneNumber) ? "Telefon eklenmemiş" : Model.PhoneNumber)</h6>
+                        <small class="text-muted p-t-30 db">Şehir</small>
+                        <h6>@(string.IsNullOrEmpty(Model.City) ? "Şehir eklenmemiş" : Model.City)</h6>
+                        @if (!string.IsNullOrEmpty(Model.City))
+                        {
+                            <div class="map-box">
+                                <iframe width="100%"
+                                        height="150"
+                                        frameborder="0"
+                                        scrolling="no"
+                                        marginheight="0"
+                                        marginwidth="0"
+                                        src="https://maps.google.com/maps?q=@Uri.EscapeDataString(Model.City)&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                                </iframe>
+                            </div>
+                        }
+                        <br />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Kart: Profil & Ayarlar Sekmeleri -->
+            <div class="col-lg-8 col-md-7">
+                <div class="card">
+                    <ul class="nav nav-tabs" id="pills-tab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="pills-profile-tab" data-toggle="pill" href="#last-month"
+                               role="tab" aria-controls="pills-profile" aria-selected="false">Profil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="pills-setting-tab" data-toggle="pill" href="#previous-month"
+                               role="tab" aria-controls="pills-setting" aria-selected="false">Ayarlar</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="pills-tabContent">
+
+                        <!-- Profil Sekmesi -->
+                        <div class="tab-pane fade show active" id="last-month" role="tabpanel" aria-labelledby="pills-profile-tab">
+                            <div class="card-body">
+                                <div class="row">
+                                   
+                                    <div class="col-md-12 text-center b-r mb-3">
+                                        <strong>Mevcut Resim</strong><br>
+                                        <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/mendy-admin/package/assets/images/users/01.jpg" : "/images/" + Model.ImageUrl)" class="rounded-circle" width="80" />
+                                    </div><div class="col-md-3 col-xs-6 b-r">
+                                        <strong>Ad</strong>
+                                        <br>
+                                        <p class="text-muted">@Model.Name</p>
+                                    </div>
+                                    <div class="col-md-3 col-xs-6 b-r">
+                                        <strong>Soyad</strong>
+                                        <br>
+                                        <p class="text-muted">@Model.Surname</p>
+                                    </div>
+                                    <div class="col-md-3 col-xs-6 b-r">
+                                        <strong>Kullanıcı Adı</strong>
+                                        <br>
+                                        <p class="text-muted">@Model.UserName</p>
+                                    </div>
+                                    <div class="col-md-3 col-xs-6 b-r">
+                                        <strong>E-posta</strong>
+                                        <br>
+                                        <p class="text-muted">@Model.Email</p>
+                                    </div>
+                                    <div class="col-md-3 col-xs-6">
+                                        <strong>Telefon</strong>
+                                        <br>
+                                        <p class="text-muted">@(string.IsNullOrEmpty(Model.PhoneNumber) ? "-" : Model.PhoneNumber)</p>
+                                    </div>
+                                    <div class="col-md-3 col-xs-6">
+                                        <strong>Şehir</strong>
+                                        <br>
+                                        <p class="text-muted">@(string.IsNullOrEmpty(Model.City) ? "-" : Model.City)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ayarlar Sekmesi -->
+                        <div class="tab-pane fade" id="previous-month" role="tabpanel" aria-labelledby="pills-setting-tab">
+                            <div class="card-body">
+                                @if (TempData["SuccessMessage"] != null)
+                                {
+                                    <div class="alert alert-success">
+                                        @TempData["SuccessMessage"]
+                                    </div>
+                                }
+                                <form asp-action="EditProfile"
+                             
+                                      asp-controller="Profile"
+                                      method="post"
+                                      enctype="multipart/form-data">
+                                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                   
+
+                                    <input type="hidden" asp-for="Id" />
+                                    
+
+                                    <div class="form-group">
+                                        <label class="col-md-12">Ad</label>
+                                        <div class="col-md-12">
+                                            <input type="text" asp-for="Name" class="form-control form-control-line" placeholder="Adınız">
+                                            <span asp-validation-for="Name" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="col-md-12">Soyad</label>
+                                        <div class="col-md-12">
+                                            <input type="text" asp-for="Surname" class="form-control form-control-line" placeholder="Soyadınız">
+                                            <span asp-validation-for="Surname" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-12">Soyad</label>
+                                        <div class="col-md-12">
+                                            <input type="text" asp-for="UserName" class="form-control form-control-line" placeholder="Kullanıcı Adınız">
+                                            <span asp-validation-for="UserName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-12">E-posta</label>
+                                        <div class="col-md-12">
+                                            <input type="email" asp-for="Email" class="form-control form-control-line" placeholder="E-posta adresiniz">
+                                            <span asp-validation-for="Email" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="col-md-12">Telefon No</label>
+                                        <div class="col-md-12">
+                                            <input type="text" asp-for="PhoneNumber" class="form-control form-control-line" placeholder="555 456 7890">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="col-md-12">Şehir</label>
+                                        <div class="col-md-12">
+                                            <input type="text" asp-for="City" class="form-control form-control-line" placeholder="Şehriniz">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Profil Resmi Değiştir</label>
+                                        <div class="col-md-12">
+                                            <input type="file" asp-for="Image" class="form-control form-control-line" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-12">Yeni Şifre <small class="text-muted">(değiştirmek istemiyorsanız boş bırakın)</small></label>
+                                        <div class="col-md-12">
+                                            <input type="password" asp-for="Password"
+                                                   class="form-control form-control-line"
+                                                   placeholder="Yeni şifreniz">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="col-sm-12">
+                                            <button type="submit" class="btn btn-success">Profili Güncelle</button>
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer text-center">
+        Tüm Hakları Saklıdır. <a href="https://jthemes.com" target="_blank">Jthemes Studio</a> tarafından tasarlanmıştır.
+    </footer>
+</div>

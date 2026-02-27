@@ -1,0 +1,14 @@
+﻿@model List<Category>
+<li>
+    <small class="p-15 grey-text text-lighten-1 db">Labels</small>
+</li>
+<li class="list-group-item">
+    @foreach (var item in Model)
+    {
+        <a href="javascript:void(0)" class="list-group-item-action">
+            <i class="@item.CategoryIconUrl"></i>
+         @item.CategoryName
+        </a>
+    }
+    
+</li>

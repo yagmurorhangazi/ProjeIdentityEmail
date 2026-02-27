@@ -1,0 +1,13 @@
+﻿using Microsoft.AspNetCore.Identity;
+
+namespace ProjectIdentityEmail.Entities
+{
+    public class AppUser : IdentityUser
+    {
+        public string Name { get; set; }
+        public string Surname { get; set; }
+        public string? ImageUrl { get; set; }
+        public string? City { get; set; }
+        public int? ActivationCode { get; set; }
+    }
+}

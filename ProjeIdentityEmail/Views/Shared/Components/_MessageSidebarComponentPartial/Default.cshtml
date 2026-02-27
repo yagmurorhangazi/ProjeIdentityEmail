@@ -1,0 +1,61 @@
+﻿<div class="left-part bg-white">
+    <a class="ti-menu ti-close btn btn-success show-left-part d-block d-md-none" href="javascript:void(0)"></a>
+    <div class="scrollable" style="height:100%;">
+        <div class="p-15">
+            <a id="compose_mail" class="waves-effect waves-light btn btn-danger d-block" href="/Message/ComposeMessage">Yeni Mesaj</a>
+        </div>
+        <div class="divider"></div>
+        <ul class="list-group">
+            <li>
+                <small class="p-15 grey-text text-lighten-1 db">Klasörler</small>
+            </li>
+
+            <li class="list-group-item">
+                <a href="/Message/Inbox" class="list-group-item-action d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="mdi mdi-inbox"></i> Gelen Kutusu
+                    </span>
+                    @if (ViewBag.InboxCount > 0)
+                    {
+                        <span class="label label-success">@ViewBag.InboxCount</span>
+                    }
+                </a>
+            </li>
+            <li class="list-group-item">
+                <a href="/Message/Sendbox" class="list-group-item-action d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="mdi mdi-email"></i> Giden Kutusu
+                    </span>
+                    @if (ViewBag.SentCount > 0)
+                    {
+                        <span class="label label-info">@ViewBag.SentCount</span>
+                    }
+                </a>
+            </li>
+
+            <li class="list-group-item">
+                <a href="javascript:void(0)" class="list-group-item-action d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="fas fa-star text-warning"></i> Yıldızlı
+                    </span>
+                </a>
+            </li>
+
+            <li class="list-group-item">
+                <a href="javascript:void(0)" class="list-group-item-action d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="fas fa-file-alt text-info"></i> Taslaklar
+                    </span>
+                </a>
+            </li>
+
+            
+
+            <li class="list-group-item">
+                <hr>
+            </li>
+
+            @await Component.InvokeAsync("_CategoryListSidebarComponentPartial")
+        </ul>
+    </div>
+</div>

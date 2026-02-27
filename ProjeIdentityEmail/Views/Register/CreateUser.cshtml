@@ -1,0 +1,97 @@
+﻿@using ProjectIdentityEmail.Models
+@{
+    Layout = null;
+}
+
+@model RegisterUserViewModel
+
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mendy Admin - Kayıt Ol</title>
+
+    <link rel="icon" type="image/png" sizes="16x16" href="~/mendy-admin/package/assets/images/favicon.png">
+    <link href="~/mendy-admin/package/dist/css/style.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="preloader">
+            <div class="lds-ripple">
+                <div class="lds-pos"></div>
+                <div class="lds-pos"></div>
+            </div>
+        </div>
+
+        <div class="auth-wrapper d-flex no-block justify-content-center align-items-center"
+             style="background:url(/mendy-admin/package/assets/images/big/auth-bg.jpg) no-repeat center center;">
+            <div class="auth-box">
+                <div>
+                    <div class="logo">
+                        <span class="d-block">
+                            <img src="~/mendy-admin/package/assets/images/logo-icon.png" alt="logo" />
+                        </span>
+                        <h5 class="font-medium mb-3">Yeni Hesap Oluştur</h5>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <form class="form-horizontal" method="post">
+                                <div class="form-group row">
+                                    <div class="col-12">
+                                        <input class="form-control form-control-lg" type="text" asp-for="Name" placeholder="İsim">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-12">
+                                        <input class="form-control form-control-lg" type="text" asp-for="Surname" placeholder="Soyisim">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-12">
+                                        <input class="form-control form-control-lg" type="text" asp-for="Username" placeholder="Kullanıcı Adı">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-12">
+                                        <input class="form-control form-control-lg" type="email" asp-for="Email" placeholder="E-posta">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-12">
+                                        <input class="form-control form-control-lg" type="password" asp-for="Password" placeholder="Şifre">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-12">
+                                        <input class="form-control form-control-lg" type="password" asp-for="ConfirmPassword" placeholder="Şifre Tekrar">
+                                    </div>
+                                    <div class="text-danger" asp-validation-summary="ModelOnly"></div>
+                                </div>
+                                <div class="row form-group text-center">
+                                    <div class="col-12">
+                                        <button class="btn btn-block btn-lg bg-gradient-primary text-white" type="submit">KAYIT OL</button>
+                                    </div>
+                                </div>
+                                <div class="row form-group mb-0 mt-2">
+                                    <div class="col-12 text-center">
+                                        Zaten hesabın var mı? <a href="/Login/UserLogin/" class="text-primary ml-1"><b>Giriş Yap</b></a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/mendy-admin/package/assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="~/mendy-admin/package/assets/libs/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script>
+        $(".preloader").fadeOut();
+    </script>
+</body>
+</html>

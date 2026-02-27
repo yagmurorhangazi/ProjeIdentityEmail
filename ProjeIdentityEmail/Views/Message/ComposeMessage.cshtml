@@ -1,0 +1,41 @@
+﻿@model ProjectIdentityEmail.Entities.Message
+@{
+    ViewData["Title"] = "Yeni Mesaj Oluştur";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="email-app">
+        @* Inbox sayfasındaki dinamik sidebar'ın aynısını buraya çağırıyoruz *@
+        @await Component.InvokeAsync("_MessageSidebarComponentPartial")
+
+        <div class="right-part mail-compose bg-white">
+            <div class="p-20 border-bottom">
+                <h4>Yeni Mesaj Oluştur</h4>
+            </div>
+            <div class="card-body">
+                <form asp-controller="Message" asp-action="ComposeMessage" method="post">
+                    <div class="form-group">
+                        <input type="email" name="ReceiverEmail" class="form-control" placeholder="Alıcı Email:" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="Subject" class="form-control" placeholder="Konu:" required>
+                    </div>
+                    <div class="form-group">
+                        <select name="CategoryId" class="form-control" required>
+                            <option value="">Lütfen Kategori Seçiniz</option>
+                            @foreach (var item in (List<SelectListItem>)ViewBag.Categories)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="MessageDetail" class="form-control" rows="10" placeholder="Mesajınız..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

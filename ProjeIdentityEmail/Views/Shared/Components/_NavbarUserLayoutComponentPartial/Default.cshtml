@@ -1,0 +1,37 @@
+﻿<aside class="left-sidebar">
+    <div class="scroll-sidebar">
+        <nav class="sidebar-nav">
+            <ul id="sidebarnav">
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="javascript:void(0)"
+                       aria-expanded="false">
+                        <i data-feather="home" class="mr-2"></i>
+                        <span class="hide-menu">Anasayfa </span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link two-column waves-effect waves-dark @(ViewContext.RouteData.Values["action"]?.ToString() == "Inbox" ? "active" : "")"
+                       href="/Message/Inbox/" aria-expanded="false">
+                        <i data-feather="clipboard" class="mr-2"></i>
+                        <span class="hide-menu">Mail</span>
+                    </a>
+                </li>
+               
+                <li class="sidebar-item">
+                    <a class="sidebar-link two-column waves-effect waves-dark @(ViewContext.RouteData.Values["action"]?.ToString() == "EditProfile" ? "active" : "")"
+                       href="/Profile/EditProfile" aria-expanded="false">
+                        <i data-feather="clipboard" class="mr-2"></i>
+                        <span class="hide-menu">Profil</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="javascript:void(0)"
+                       aria-expanded="false">
+                        <i data-feather="layers" class="mr-2"></i>
+                        <span class="hide-menu">Ayarlar</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</aside>

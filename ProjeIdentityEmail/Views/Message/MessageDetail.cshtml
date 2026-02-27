@@ -1,0 +1,113 @@
+﻿@model Message
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+@{
+    var TimeDiff = DateTime.Now - Model.SendDate;
+    string TimeAgoText;
+
+    if (TimeDiff.TotalMinutes < 1)
+    {
+        TimeAgoText = "Az önce";
+    }
+    else if (TimeDiff.TotalMinutes < 60)
+    {
+        TimeAgoText = $"{(int)TimeDiff.TotalMinutes} dakika önce";
+    }
+    else if (TimeDiff.TotalHours < 24)
+    {
+        TimeAgoText = $"{(int)TimeDiff.TotalHours} saat önce";
+    }
+    else if (TimeDiff.TotalDays < 7)
+    {
+        TimeAgoText = $"{(int)TimeDiff.TotalDays} gün önce";
+    }
+    else
+    {
+        TimeAgoText = Model.SendDate.ToString("dd MMM yyyy");
+    }
+}
+
+<div class="page-wrapper">
+    <div class="page-breadcrumb">
+        <div class="row">
+            <div class="col-7 align-self-center">
+                <div class="d-flex align-items-center justify-content-between">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item">
+                                <a href="/Dashboard/Index/" class="link">Anasayfa</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                Mesaj Detayı
+                            </li>
+                        </ol>
+                    </nav>
+
+                    @if (Model != null)
+                    {
+                        if (Model.IsRead)
+                        {
+                            <span class="badge badge-success px-3 py-2" style="font-size:0.9rem; font-weight:600; border-radius:12px;">Okundu</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning px-3 py-2" style="font-size:0.9rem; font-weight:600; border-radius:12px;">Okunmadı</span>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="email-app">
+
+            @* --- SADECE BU KISIM DİNAMİK YAPILDI --- *@
+            <div class="left-part bg-white">
+                <a class="ti-menu ti-close btn btn-success show-left-part d-block d-md-none" href="javascript:void(0)"></a>
+                <div class="scrollable" style="height:100%;">
+                    @* Inbox'taki dinamik yapıyı sağlayan component *@
+                    @await Component.InvokeAsync("_MessageSidebarComponentPartial")
+                </div>
+            </div>
+            @* --------------------------------------- *@
+
+            <div class="right-part mail-details bg-white">
+                <div class="card-body">
+                    <a asp-controller="Message" asp-action="Inbox" class="btn btn-outline-secondary font-18 m-r-10">
+                        <i class="mdi mdi-arrow-left"></i>
+                    </a>
+                    <div class="btn-group m-r-10" role="group">
+                        <button type="button" class="btn btn-outline-secondary font-18"><i class="mdi mdi-reply"></i></button>
+
+                        <a href="/Message/DeleteMessage/@Model.MessageId" class="btn btn-outline-danger font-18" onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?')">
+                            <i class="mdi mdi-delete"></i>
+                        </a>
+                    </div>
+                    <span class="float-right text-muted">@TimeAgoText</span>
+                </div>
+
+                <div class="card-body border-bottom">
+                    <div class="d-flex no-block align-items-center m-b-40">
+                        <div class="">
+                            <h5 class="m-b-0 font-16 font-medium">Gönderen: @Model.SenderEmail</h5>
+                            <span>Alıcı: @Model.ReceiverEmail</span>
+                            <br />
+                            <small class="text-muted">
+                                <i class="mdi mdi-calendar-clock"></i> @TimeAgoText (@Model.SendDate.ToString("HH:mm"))
+                            </small>
+                        </div>
+                    </div>
+                    <h4 class="m-b-15">Konu: @Model.Subject</h4>
+                    <hr />
+                    <p class="m-t-20" style="line-height: 1.8; color: #333; white-space: pre-line;">
+                        @Model.MessageDetail
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
